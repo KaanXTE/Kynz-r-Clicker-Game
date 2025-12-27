@@ -1,0 +1,108 @@
+/* TÜM SİTE İÇİN MOUSE İMLECİNİ SIFIRLA */
+html, body {
+    cursor: default !important; /* Standart ok işareti */
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* GENEL ARKA PLAN VE YAPI */
+body {
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), 
+                url('https://images.unsplash.com/photo-1475274047050-1d0c0975c63e?auto=format&fit=crop&w=1920&q=80') no-repeat center center / cover;
+    font-family: 'Segoe UI', sans-serif; 
+    color: white;
+}
+
+/* BUTONLARDA EL İŞARETİ OLSUN (TIKLANABİLİRLİK İÇİN) */
+button, #click-btn, #start-game-btn, #upgrade-btn, #buy-auto-btn {
+    cursor: pointer !important; /* Üzerine gelince el işareti çıkar */
+}
+
+/* BUTONLAR DEVRE DIŞIYKEN STANDART OK */
+button:disabled {
+    cursor: not-allowed !important;
+}
+
+/* --- GÖRSEL PANELLER (ESKİ GÜZEL ARAYÜZ) --- */
+
+#intro-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.85)), 
+                url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover; background-position: center;
+    display: flex; justify-content: center; align-items: center;
+    z-index: 5000; transition: opacity 1s, visibility 1s;
+}
+
+.intro-content { 
+    text-align: center; padding: 50px 80px; border-radius: 30px;
+    background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo-text { 
+    font-size: 6rem; font-weight: 900; letter-spacing: 12px; color: #00d4ff;
+    text-shadow: 0 0 30px rgba(0, 212, 255, 0.6); margin: 0;
+}
+
+#start-game-btn {
+    padding: 15px 50px; font-size: 1.2rem; background: transparent; color: white;
+    border: 2px solid #00d4ff; border-radius: 50px; transition: 0.3s;
+    font-weight: bold; margin-top: 30px;
+}
+#start-game-btn:hover { background: #00d4ff; color: #000; box-shadow: 0 0 20px #00d4ff; }
+
+/* CPS SAYACI (SAĞ ÜST) */
+#cps-display-container {
+    position: absolute; top: 25px; right: 25px; text-align: center;
+    background: rgba(255, 255, 255, 0.05); padding: 10px 20px; border-radius: 15px;
+    border-right: 4px solid #ff00ff; backdrop-filter: blur(10px); z-index: 100;
+}
+#cps-value { font-size: 2rem; font-weight: 900; color: #ff00ff; text-shadow: 0 0 15px #ff00ff; }
+#cps-label { font-size: 0.7rem; color: #bbb; letter-spacing: 1px; }
+
+/* BİLGİ PANELİ (SOL ÜST) */
+#info-container { position: absolute; top: 25px; left: 25px; z-index: 100; }
+#maker-tag { font-size: 0.9rem; color: #00d4ff; font-weight: bold; border-left: 4px solid #00d4ff; padding-left: 10px; }
+#rule-note { font-size: 0.75rem; color: #ff4d4d; font-weight: bold; padding-left: 14px; }
+
+/* OYUN KUTULARI */
+.main-wrapper { display: flex; gap: 20px; z-index: 10; }
+.game-container, .shop-container {
+    background: rgba(255, 255, 255, 0.06); padding: 35px; border-radius: 25px;
+    border: 1px solid rgba(0, 212, 255, 0.2); backdrop-filter: blur(12px);
+    width: 270px; text-align: center; box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+
+#score { font-size: 4rem; font-weight: 900; display: block; margin: 10px 0; text-shadow: 0 0 15px #00d4ff; }
+.max-score-board { color: #ffcc00; font-size: 0.9rem; margin-bottom: 20px; font-weight: bold; }
+
+#click-btn { 
+    width: 100%; padding: 18px; background: transparent; border: 2px solid #00d4ff;
+    color: #00d4ff; border-radius: 15px; font-size: 1.3rem; font-weight: bold; transition: 0.2s;
+}
+#click-btn:hover:not(:disabled) { background: #00d4ff; color: #000; box-shadow: 0 0 20px #00d4ff; }
+
+/* MAĞAZA ÖĞELERİ */
+button[id^="upgrade"], button[id^="buy"] {
+    width: 100%; padding: 12px; background: transparent; border: 2px solid #28a745;
+    color: #28a745; border-radius: 10px; font-weight: bold; transition: 0.3s;
+}
+button[id^="upgrade"]:hover:not(:disabled) { background: #28a745; color: #000; }
+
+.shop-item { background: rgba(0,0,0,0.3); padding: 15px; border-radius: 15px; margin-bottom: 15px; }
+.cost { color: #ffcc00; font-weight: bold; }
+
+/* UYARI KUTUSU */
+#alert-box { 
+    position: fixed; top: 25px; left: 50%; transform: translateX(-50%);
+    background: #ff4d4d; padding: 12px 35px; border-radius: 50px; z-index: 6000; font-weight: bold;
+}
+#alert-box.hidden { opacity: 0; visibility: hidden; }
+
+/* ZENGİN MODU */
+body.rich-mode { background: linear-gradient(rgba(40,30,0,0.8), rgba(10,8,0,0.9)), url('https://images.unsplash.com/photo-1614850523296-d8c1af93d400?auto=format&fit=crop&w=1920&q=80') no-repeat center center / cover; }

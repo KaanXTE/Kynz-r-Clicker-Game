@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kynzér Clicker - 24.7kaan</title>
+    <link rel="icon" type="image/png" href="Kynzer.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="main-body">
+
+    <div id="intro-overlay">
+        <div class="intro-content">
+            <h1 class="logo-text">Kynzér</h1>
+            <p class="intro-sub">Süper Clicker Dünyasına Hoş Geldin</p>
+            <button id="start-game-btn">OYUNA BAŞLA</button>
+        </div>
+    </div>
+
+    <div id="cps-display-container">
+        <div id="cps-value">0</div>
+        <div id="cps-label">CPS</div>
+    </div>
+
+    <div id="info-container">
+        <div id="maker-tag">Yapımcı: 24.7kaan</div>
+        <div id="rule-note">NOT: 15 CPS limiti geçmek yasaktır!</div>
+    </div>
+
+    <div id="alert-box" class="hidden"></div>
+
+    <div class="main-wrapper">
+        <div class="game-container">
+            <h2 id="title">Süper Clicker</h2>
+            <div class="score-board">
+                <span id="score">0</span>
+            </div>
+            <div class="max-score-board">
+                🏆 Rekor: <span id="max-score">0</span>
+            </div>
+            <button id="click-btn">TIKLA</button>
+            <div id="auto-status">Oto Tık: <span id="auto-speed">0</span>/sn</div>
+        </div>
+
+        <div class="shop-container">
+            <h3>MAĞAZA 🛒</h3>
+            <div class="shop-item">
+                <h4>Süper Parmak</h4>
+                <p>Güç: +10</p>
+                <p id="cost-display" class="cost">Maliyet: 200</p>
+                <button id="upgrade-btn">AL</button>
+            </div>
+
+            <div class="shop-item" id="auto-click-item" style="margin-top: 15px; opacity: 0.5;">
+                <h4>Robot Parmak</h4>
+                <p id="auto-lock-msg">🔒 1000 Puan Gerekli</p>
+                <p id="auto-cost-display" class="cost" style="display: none;">Maliyet: 500</p>
+                <button id="buy-auto-btn" disabled>KİLİTLİ</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
